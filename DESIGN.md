@@ -1,5 +1,7 @@
 # JMD.media Design Standards
 
+_Updated 2026-11-30T09:55-08:00 Pacific | Swami D | For Pure and Josh_
+
 JMD.media is a photography site built around looking closely. These standards preserve an image-led experience as new galleries are added. They separate the agreed direction from implementation recommendations and decisions still open. Updated 4 November 2026.
 
 # Agreed design direction
@@ -42,7 +44,7 @@ Keep all links free of underlines, including on hover, focus, and the active pag
 
 About is a separate page that opens in the same tab, not a modal or a section at the bottom of the image wall. Use the approved bio and the temporary portrait. Provide a clear return to the gallery that preserves scroll position and gallery context. Browser Back and Forward and direct links should behave sensibly.
 
-Inquiries is its own simple page with a general, open invitation to contact Josh for any reason. Preserve Instagram. Never display Josh’s email address. Route inquiries privately through a server-side form or server-side configuration, keeping the raw recipient out of public client code wherever practical. Do not embed the email address in this shareable specification.
+About also offers the same private contact form without a visible email address. Iris is paused on the public gallery; the source code is retained for possible reuse. Inquiries is its own simple page with a general, open invitation to contact Josh for any reason. Preserve Instagram. Never display Josh’s email address. Route inquiries privately through a server-side form or server-side configuration, keeping the raw recipient out of public client code wherever practical. Do not embed the email address in this shareable specification.
 
 Use the same header and same-tab gallery return behavior as About, preserving scroll position and gallery context with sensible browser Back, Forward, and direct links. Existing public repository history may retain an earlier address, so removing it from the current site does not guarantee secrecy.
 

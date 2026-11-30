@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 2026-11-30T09:55-08:00 | Swami D | For Pure and Josh | Pause public voice feedback; keep About and Inquiries. -->
 <!-- 2026-11-27T19:11-08:00 | Swami D | For Pure and Josh | Mark the gallery as Early preview above Feedback. -->
 <html lang="en">
 <head>
@@ -19,7 +20,7 @@
 <meta name="twitter:image" content="__SOCIAL_IMAGE_URL__">
 <script>try{const t=localStorage.getItem('jmd-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="styles.css?v=pure-cat-footer-3">
-<link rel="stylesheet" href="iris.css?v=early-preview-1">
+<link rel="stylesheet" href="gallery-layout.css?v=1">
 <script src="site.js" defer></script>
 <script src="gallery-data.js" defer></script>
 <script src="gallery.js" defer></script>
@@ -27,23 +28,11 @@
 <body>
 <a class="skip" href="#collection">Skip to photographs</a>
 <div id="page">
-<header class="mast iris-mast">
+<header class="mast gallery-mast">
 <a class="brand" href="#top" aria-label="JMD.media home"><img class="logo-ink" src="logo-ink.png" width="1560" height="1680" alt="JMD.media"><img class="logo-light" src="logo-light.png" width="1560" height="1680" alt="JMD.media"></a>
-<nav aria-label="Site"><a href="about.html" id="about-link">About</a><a href="inquiries.html" id="inquiries-link">Inquiries</a><button type="button" id="iris-toggle" aria-label="Feedback" aria-describedby="iris-preview-label" aria-expanded="false" aria-controls="iris-panel"><span class="iris-preview-label" id="iris-preview-label">Early preview</span><span class="iris-feedback-row"><svg class="iris-bubble" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.4 2.8h7.2a2.4 2.4 0 0 1 2.4 2.4v4a2.4 2.4 0 0 1-2.4 2.4H7l-3.4 2.2v-2.4A2.4 2.4 0 0 1 2 9.2v-4a2.4 2.4 0 0 1 2.4-2.4Z"/></svg>Feedback</span></button></nav>
+<nav aria-label="Site"><a href="about.html" id="about-link">About</a><a href="inquiries.html" id="inquiries-link">Inquiries</a></nav>
 <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">◐</button>
 </header>
-<section id="iris-panel" aria-labelledby="iris-title" hidden>
-  <h2 id="iris-title" tabindex="-1">Talk to Iris</h2>
-  <p>Meet Iris, an AI agent who is gathering feedback from early visitors to Josh’s new gallery. Talk to her as you look around!</p>
-  <p id="iris-terms">Chatting with Iris is optional. We may save audio, a transcript, or both to help make the gallery better.</p>
-  <p id="iris-error" role="alert" hidden></p>
-  <div class="iris-actions">
-    <button type="button" id="iris-start" aria-describedby="iris-terms">Agree and start</button>
-    <button type="button" data-iris-stop hidden>End call</button>
-    <button type="button" id="iris-back">Back to gallery</button>
-  </div>
-</section>
-<div class="iris-status" id="iris-status" hidden><span data-iris-label aria-live="polite"></span><button type="button" data-iris-stop>End call</button></div>
 <main id="top">
 <section class="opening" aria-labelledby="site-title"><div class="opening-line"><h1 id="site-title">L<span class="tagline-first-o">o</span>ok Up!</h1></div><h2 class="gallery-heading" id="gallery-title">Light, Unscripted</h2><figure class="hero" id="hero"></figure></section>
 <section class="collection" id="collection" aria-labelledby="gallery-title"><div class="plates" id="plates"></div></section>
@@ -59,10 +48,8 @@
 </footer>
 </div>
 <dialog class="viewer" id="viewer" tabindex="-1" aria-labelledby="viewer-title">
-<div id="iris-viewer-status" class="iris-viewer-status" hidden><span data-iris-label></span><button type="button" data-iris-stop>End call</button></div>
 <div class="viewer-stage" id="viewer-stage"><img id="viewer-image" alt="" draggable="false"><p id="image-error" hidden>Unable to load this photograph. Please try another or reopen it.</p></div>
 <div class="viewer-bottom"><div class="viewer-caption"><span id="viewer-count" aria-live="polite" aria-atomic="true"></span><h2 id="viewer-title"></h2></div><div class="viewer-controls"><button id="viewer-close" type="button" aria-label="Close photograph viewer">×</button><button id="viewer-prev" type="button" aria-label="Previous photograph">←</button><button id="viewer-next" type="button" aria-label="Next photograph">→</button></div><p id="viewer-description"></p><p id="viewer-note" hidden></p></div>
 </dialog>
-<script type="module" src="iris.js?v=compact-1"></script>
 </body>
 </html>

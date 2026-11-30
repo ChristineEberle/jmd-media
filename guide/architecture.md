@@ -1,4 +1,7 @@
 # How the gallery runs
+
+_Updated 2026-11-30T09:55-08:00 Pacific | Swami D | For Pure and Josh_
+
 JMD Media | Architecture | Page 1 of 2
 
 ## Why Sixteen in the City comes up
@@ -20,7 +23,7 @@ flowchart TD
 Each record in gallery-data.js connects a stable photo ID to its title, alt text, caption and full-size and smaller WebP files. gallery.js uses the same record for the wall and enlarged viewer. Reordering the collection changes the display numbers while preserving the image files.
 
 ## Serving the gallery and inquiries
-Vercel serves the gallery, About and Inquiries as static pages. The build also supplies the absolute featured-image URL for link previews. Inquiries checks /api/contact for availability. Email delivery uses Resend when configured, with credentials and recipient details held on the server. Instagram is the current contact route.
+Vercel serves the gallery, About and Inquiries as static pages. The build also supplies the absolute featured-image URL for link previews. About and Inquiries check /api/contact for availability. The endpoint prefixes outgoing subjects with `JMD Media: `. Email delivery uses Resend when configured, with credentials and recipient details held on the server. Instagram is the current contact route.
 
 [Open the gallery preview](https://jmd-gallery-preview.vercel.app/) · [View the review branch](https://github.com/ChristineEberle/jmd-media/tree/preview/josh-gallery-copy)
 

@@ -1,5 +1,7 @@
 # JMD.media · LOOK UP!
 
+_Updated 2026-11-30T09:55-08:00 Pacific | Swami D | For Pure and Josh_
+
 A static, photo-first site. All 27 original full-size photographs, thumbnails, and logo assets remain unchanged.
 
 ## Run
@@ -35,13 +37,13 @@ Review `DESIGN.md` before design or content changes. Main and production are not
 
 ## About navigation
 
-About is a separate same-tab `about.html` page containing the approved bio and temporary portrait. Its return link restores saved gallery scroll from this tab when available. Direct visits fall back to the gallery top. Browser Back/Forward uses normal document history. Refresh and deep links work with static hosting, without client-side routing rules. No portrait or About panel remains beneath the gallery. Inquiries is its own same-tab `inquiries.html` page, with an open invitation to contact Josh, a private contact form, Instagram, and the same contextual return. There is no print-focused copy, sales, or checkout.
+Public Iris feedback is paused. Only About and Inquiries are in the content menu. Release when an approved change is ready and tested, using judgment about timing. About is a separate same-tab `about.html` page containing the approved bio and temporary portrait. Its return link restores saved gallery scroll from this tab when available. Direct visits fall back to the gallery top. Browser Back/Forward uses normal document history. Refresh and deep links work with static hosting, without client-side routing rules. No portrait or About panel remains beneath the gallery. Inquiries is its own same-tab `inquiries.html` page, with an open invitation to contact Josh, a private contact form, Instagram, and the same contextual return. There is no print-focused copy, sales, or checkout.
 
 ## Private inquiry delivery: configuration required
 
-The `/api/contact` Vercel Node function keeps recipient details and credentials server-side. Configure `RESEND_API_KEY`, `CONTACT_TO` (Josh’s chosen recipient address), and `CONTACT_FROM` (a verified sending address) in the intended Vercel environment. This implementation uses Resend; it does not create an account, API key, verified domain, or paid subscription. No live email has been sent or delivery verified. Without all three settings the endpoint returns unavailable and the page explains this honestly, retaining Instagram as an alternative.
+The `/api/contact` Vercel Node function keeps recipient details and credentials server-side. Configure `RESEND_API_KEY`, `CONTACT_TO` (Josh’s chosen recipient address), and `CONTACT_FROM` (a verified sending address) in the intended Vercel environment. This implementation uses Resend; it does not create an account, API key, verified domain, or paid subscription. No live email has been sent or delivery verified. Without all three settings the endpoint returns unavailable and both pages retain Instagram as the contact option.
 
-The provider receives the visitor’s name, reply email and message when the visitor submits the form. Recipient email is absent from shipped HTML/JavaScript. Existing public repository history may still contain the prior public address; this change is not a secrecy guarantee.
+The subject is always `JMD Media: <subject>`. The provider receives the visitor’s name, reply email, subject and message when the visitor submits the form. Recipient email is absent from shipped HTML/JavaScript. Existing public repository history may still contain the prior public address; this change is not a secrecy guarantee.
 
 Validation, a honeypot, origin checks, and a warm-instance throttle are included. The in-memory throttle is not a distributed abuse limit. Before public launch, verify provider/domain configuration, add suitable durable provider/WAF protection, and authorize a real delivery test. No external service configuration, security settings, or test email is performed by this source change.
 

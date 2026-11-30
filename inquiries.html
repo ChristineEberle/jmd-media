@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 2026-11-30T09:55-08:00 | Swami D | For Pure and Josh | Remove the public address; retain private contact and Instagram. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -18,7 +19,8 @@
 <script>try{const t=localStorage.getItem('jmd-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="styles.css?v=pure-cat-footer-3">
 <script src="site.js" defer></script>
-<script src="contact.js" defer></script>
+<link rel="stylesheet" href="contact.css?v=private-1">
+<script src="contact.js?v=private-1" defer></script>
 
 </head>
 <body data-page="inquiries">
@@ -30,15 +32,16 @@
 <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">◐</button>
 </header>
 <main class="about-page"><a class="return-gallery" id="return-gallery" href="./index.html">← Back to photographs</a>
-<section class="inquiries contact-page" id="inquiries" aria-labelledby="inquiries-title"><h1 id="inquiries-title">Say hello.</h1><div><p>Questions, thoughts, or just a hello. Get in touch with Josh.</p><p id="contact-status" role="status" aria-live="polite">Checking contact availability…</p>
-<form id="contact-form" hidden>
+<section class="inquiries contact-page" id="inquiries" aria-labelledby="contact-heading"><h1 id="contact-heading">Say hello.</h1><div><p>Questions, thoughts, or just a hello. Get in touch with Josh.</p><form id="contact-form" hidden aria-labelledby="contact-heading">
 <label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
 <label for="contact-email">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="contact-subject">Subject</label><input id="contact-subject" name="subject" maxlength="120" required>
 <label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
-<div class="honeypot" aria-hidden="true"><label for="contact-website">Leave this empty</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
-<p class="contact-privacy">Your name, email and message are sent to Josh through the website’s email provider so he can reply.</p>
+<div class="honeypot" hidden><label for="contact-website">Leave this empty</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="contact-privacy">Your name, email and message are sent to Josh through the site’s email service so he can reply.</p>
 <button id="contact-send" type="submit">Send message</button>
-</form><noscript><p>JavaScript is needed for the contact form. Use the contact options below.</p></noscript><!-- JMD_PILOT_CONTACT --><p class="contact-social"><a class="social-link" href="https://www.instagram.com/joshdaynard/" target="_blank" rel="noopener" aria-label="Instagram">
+</form>
+<p id="contact-status" role="status"></p><p class="contact-fallback" id="contact-fallback" hidden>Email isn’t available here yet. In the meantime, you can <a href="https://www.instagram.com/joshdaynard/" target="_blank" rel="noopener">reach Josh on Instagram</a>.</p><noscript><p>Use Instagram to get in touch if JavaScript is off.</p></noscript><p class="contact-social"><a class="social-link" href="https://www.instagram.com/joshdaynard/" target="_blank" rel="noopener" aria-label="Instagram">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
 <rect x="2" y="2" width="20" height="20" rx="5"/>
 <circle cx="12" cy="12" r="4"/>

@@ -18,6 +18,8 @@ module.exports = async function handler(req, res) {
   if (body.website) return reply(res, 200, {ok:true}); // Honeypot: never sends mail.
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+  if (!subject || subject.length > 120 || /[\x00-\x1f\x7f\u2028\u2029]/.test(subject)) return reply(res,400,{error:'Please enter a subject of up to 120 characters on one line.'});
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   if (!name || name.length > 100 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /[\r\n]/.test(email) || !message || message.length > 5000) return reply(res, 400, {error:'Please enter your name, a valid email, and a message of up to 5,000 characters.'});
   // Basic warm-instance abuse guard. Use provider/WAF limits before a public launch.
@@ -31,7 +33,7 @@ module.exports = async function handler(req, res) {
     const result = await fetch('https://api.resend.com/emails', {
       method:'POST',
       headers:{Authorization:`Bearer ${process.env.RESEND_API_KEY}`,'Content-Type':'application/json'},
-      body:JSON.stringify({from:process.env.CONTACT_FROM,to:[process.env.CONTACT_TO],reply_to:email,subject:'JMD.media website inquiry',text:`From: ${name}\nReply email: ${email}\n\n${message}`}),
+      body:JSON.stringify({from:process.env.CONTACT_FROM,to:[process.env.CONTACT_TO],reply_to:email,subject:`JMD Media: ${subject}`,text:`From: ${name}\nReply email: ${email}\n\n${message}`}),
       signal:AbortSignal.timeout(10000)
     });
     if (!result.ok) return reply(res,502,{error:'Your message could not be sent. Please try again later or use Instagram.'});

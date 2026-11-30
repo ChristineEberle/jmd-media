@@ -20,8 +20,10 @@ function invoke(method='GET',body={},extra={}){
  let calls=0,payload;
  global.fetch=async(url,options)=>{calls++;assert.equal(url,'https://api.resend.com/emails');payload=JSON.parse(options.body);return{ok:true}};
  assert.equal((await invoke('POST',{website:'spam'})).data.ok,true);assert.equal(calls,0);
- const valid={name:'Visitor',email:'visitor@example.test',message:'Hello',to:'attacker@example.test'};
- assert.equal((await invoke('POST',valid)).data.ok,true);assert.equal(calls,1);assert.deepEqual(payload.to,['private-recipient@example.test']);assert.equal(payload.reply_to,'visitor@example.test');
+ const valid={name:'Visitor',email:'visitor@example.test',subject:'Gallery feedback',message:'Hello',to:'attacker@example.test'};
+ assert.equal((await invoke('POST',{...valid,subject:''})).code,400);
+ assert.equal((await invoke('POST',{...valid,subject:'Test\r\nBcc: bad@example.test'})).code,400);
+ assert.equal((await invoke('POST',valid)).data.ok,true);assert.equal(calls,1);assert.deepEqual(payload.to,['private-recipient@example.test']);assert.equal(payload.reply_to,'visitor@example.test');assert.equal(payload.subject,'JMD Media: Gallery feedback');
  assert(!JSON.stringify((await invoke()).data).includes('private-recipient'));
  global.fetch=async()=>({ok:false});assert.equal((await invoke('POST',valid)).code,502);
  global.fetch=async()=>{throw new Error('mock network failure')};assert.equal((await invoke('POST',valid)).code,502);

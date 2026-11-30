@@ -1,4 +1,7 @@
 # JMD Media Gallery Guide
+
+_Updated 2026-11-30T09:55-08:00 Pacific | Swami D | For Pure and Josh_
+
 JMD Media | Light, Unscripted | 27 November 2026
 
 ## Identity and opening
@@ -11,7 +14,7 @@ Show all 27 photographs. The November copy review revised titles or captions on 
 Keep one photograph per row on phones in either orientation. At 1280 CSS pixels and wider, allow two independent columns. Prioritize the opening image and load smaller responsive images for the wall. Opening a photo enlarges it. Keep previous, next and close in fixed positions. Support keyboard, touch, visible focus and return to the visitor's place. Allow long captions to scroll clear of the controls. Respect device appearance and remember an explicit theme choice.
 
 ## Navigation, contact and sharing
-About and Inquiries are the two menu destinations. Preserve the approved bio and credit Scarlett for the portrait. Use color-only text links and accessible social icons. Keep the inquiry recipient on the server. Offer Instagram while private delivery is unavailable. Keep sales and checkout outside this gallery. The review URL must open signed out and request no indexing. The share card uses At the edge and the title JMD.media · LOOK UP! with no logo overlay or share button.
+About and Inquiries are the two menu destinations. Preserve the approved bio and credit Scarlett for the portrait. Use color-only text links and accessible social icons. The public Iris entry is paused. About and Inquiries use the same private form when email delivery is configured. Keep the inquiry recipient on the server. Offer Instagram while private delivery is unavailable. Keep sales and checkout outside this gallery. The review URL must open signed out and request no indexing. The share card uses At the edge and the title JMD.media · LOOK UP! with no logo overlay or share button.
 
 ## Release review
 Check the wall and viewer on a physical iPhone and iPad mini in both orientations, including #02, #10 and #24 with Safari's bars visible. Review the actual iMessage crop and the desktop composition with Josh. Photo #17 awaits his replacement with more highlight detail. Confirm the watermark, copyright wording, inquiry delivery and custom-domain launch separately.

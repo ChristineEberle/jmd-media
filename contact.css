@@ -1,0 +1,11 @@
+/* Private contact form; keep the gallery and About typography unchanged. */
+.about-contact{max-width:58rem;margin:0 auto;padding:24px 0 8px;border-top:1px solid var(--line)}
+.about-contact h2{font-size:clamp(22px,3vw,30px);font-weight:400;margin:0 0 12px}
+#contact-form[hidden],#contact-fallback[hidden],#contact-form .honeypot[hidden]{display:none}
+#contact-form label{font-size:15px}
+#contact-form input,#contact-form textarea{box-sizing:border-box;min-width:0;min-height:44px;font-size:16px}
+#contact-form :is(input,textarea,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#contact-form .contact-privacy{font-size:14px!important}
+#contact-fallback,#contact-status{line-height:1.5}
+#contact-status:empty{margin:0}
+@media(max-width:700px){.about-contact{max-width:30rem}}
