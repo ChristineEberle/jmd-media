@@ -23,6 +23,7 @@ function makePhoto(photo, featured = false) {
   img.alt = photo.alt;
   img.width = photo.width;
   img.height = photo.height;
+  figure.style.setProperty('--photo-ratio', photo.width / photo.height);
   if (featured) img.fetchPriority = 'high';
   else {
     const longestEdge = Math.max(photo.width, photo.height);
@@ -31,7 +32,6 @@ function makePhoto(photo, featured = false) {
     img.sizes = 'auto, (min-width: 1280px) min(46vw, 804px), (max-width: 700px) 96vw, min(96vw, 1120px)';
     img.loading = 'lazy';
     img.decoding = 'async';
-    figure.style.setProperty('--photo-ratio', photo.width / photo.height);
   }
   button.append(img);
   button.addEventListener('click', event => openPhoto(photos.indexOf(photo), event.detail > 0));
