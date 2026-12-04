@@ -24,7 +24,7 @@ assert(!html.includes('class="about"')); assert(about.includes('id="return-galle
 const nav=html.match(/<nav[\s\S]*?<\/nav>/)[0]; assert.equal((nav.match(/<a /g)||[]).length,2);
 assert(nav.includes('About') && nav.includes('Inquiries'));
 assert(!/Swipe|Real things|extraordinary found|Santa Cruz Mountains|The coast|People and things|Close encounters|Land and sky/i.test(html));
-assert(about.includes('Josh shoots everything from macro details and coastal landscapes')); assert(!about.includes('Photo by Scarlett')); assert(about.includes('Josh enjoying brunch at Testarossa Winery.')); assert(about.includes('<a href="inquiries.html">Get in touch</a>')); assert(!about.includes('id="contact-form"')); assert(!about.includes('This picture of him was taken'));
+assert(about.includes('Josh shoots everything from macro details and coastal landscapes')); assert(!about.includes('Photo by Scarlett')); assert(about.includes('Josh enjoying brunch at Testarossa Winery.')); assert(!about.includes('id="contact-heading"')); assert(about.includes('<a href="inquiries.html">Inquiries</a>')); assert(!about.includes('id="contact-form"')); assert(!about.includes('This picture of him was taken'));
 assert(html.indexOf('id="gallery-title"')<html.indexOf('id="hero"'));
 cp.execFileSync(process.execPath,['build.cjs'],{env:{...process.env,VERCEL_URL:'verified-preview.example'}});
 const built=fs.readFileSync('dist/index.html','utf8'); assert(built.includes('https://verified-preview.example/06.webp?v=gallery-wall-1')); assert(!built.includes('__SOCIAL_IMAGE_URL__'));
