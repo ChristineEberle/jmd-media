@@ -1,11 +1,13 @@
 // Vercel Node function. Secrets and recipient stay in server-side environment variables.
 const windows = new Map();
-const ready = () => Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO && process.env.CONTACT_FROM);
+const provider = () => process.env.WEB3FORMS_ACCESS_KEY ? 'web3forms' : (process.env.RESEND_API_KEY && process.env.CONTACT_TO && process.env.CONTACT_FROM ? 'resend' : null);
+const ready = () => Boolean(provider());
 const reply = (res, status, body) => res.status(status).json(body);
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return reply(res, 200, {available: ready()});
+  if (req.method === 'GET') return reply(res, 200, provider() === 'web3forms' ? {available:true, transport:'web3forms', accessKey:process.env.WEB3FORMS_ACCESS_KEY.trim()} : {available:ready()});
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return reply(res, 405, {error:'Method not allowed.'}); }
+  if (provider() === 'web3forms') return reply(res, 405, {error:'Refresh the page before sending.'});
   if (!ready()) return reply(res, 503, {error:'The contact form is not available yet. Please try Instagram.'});
   let origin;
   try { origin = new URL(req.headers.origin); } catch(e) { return reply(res, 403, {error:'Please send your message from this website.'}); }
