@@ -104,8 +104,9 @@
 }
 
 /* Pure Cat credit: a decorative whole-cat mark in the existing theme. */
-.site-footer-credit{display:flex;align-items:center;justify-content:center;gap:6px;min-block-size:22px}
-.pure-cat-mark{display:block;width:auto;height:19px;flex:none}
+.site-footer>span:first-child{font-weight:600}
+.site-footer-credit{display:flex;align-items:center;justify-content:center;gap:6px;min-block-size:19px;font-style:italic;font-weight:350;color:var(--ink);color:light-dark(#000,#fff)}
+.pure-cat-mark{display:block;width:auto;height:17px;flex:none}
 .pure-cat-mark-light{display:none}
 :root[data-theme=dark] .pure-cat-mark-ink{display:none}
 :root[data-theme=dark] .pure-cat-mark-light{display:block}
