@@ -9,3 +9,4 @@
 #contact-fallback,#contact-status{line-height:1.5}
 #contact-status:empty{margin:0}
 @media(max-width:700px){.about-contact{max-width:30rem}}
+.contact-page #contact-status:not(:empty){margin:14px 0 0;font-size:13px;font-weight:400;color:var(--soft);line-height:1.5}
