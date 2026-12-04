@@ -40,6 +40,7 @@
 .portrait-figure .portrait{display:block;width:100%;height:auto}
 .portrait-figure .portrait-outdoors{aspect-ratio:8/9;height:auto;object-fit:cover;object-position:center top}
 .portrait-figure figcaption{margin-top:8px;font-size:11px;line-height:1.4;color:var(--soft)}
+.portrait-figure .portrait-caption{margin-top:2px;color:light-dark(#70716b,#82827e)}
 @media(max-width:700px){
   .about-page .about{max-width:30rem;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:18px}
   .portrait-figure{grid-column:auto;grid-row:auto;margin-top:0}
