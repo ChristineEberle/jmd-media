@@ -35,6 +35,8 @@
 }
 .about-intro h1{font-weight:400;font-size:clamp(32px,4.5vw,52px);letter-spacing:-.035em;margin:0 0 16px}
 .about-intro p,.about-story p{margin-bottom:0}
+.about-page .about p{line-height:1.45}
+.about-story p+p{margin-top:18px}
 .about-story .social-link{margin-top:12px}
 .portrait-figure{grid-column:2;grid-row:1 / 3;align-self:start;margin-top:6px}
 .portrait-figure .portrait{display:block;width:100%;height:auto}
