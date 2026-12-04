@@ -20,15 +20,15 @@ for(const photo of g.photos){
 for(const filename of ['logo-ink.png','logo-light.png']) { const png=fs.readFileSync(filename); assert.equal(png.readUInt32BE(16),1560); assert.equal(png.readUInt32BE(20),1680); }
 const html=fs.readFileSync('index.html','utf8');
 const about=fs.readFileSync('about.html','utf8');
-assert(!html.includes('class="about"')); assert(about.includes('id="return-gallery"')); assert(about.includes('josh-portrait.jpg')); assert(html.includes('href="about.html"'));
+assert(!html.includes('class="about"')); assert(about.includes('id="return-gallery"')); assert(about.includes('josh-portrait-outdoors.webp')); assert(html.includes('href="about.html"'));
 const nav=html.match(/<nav[\s\S]*?<\/nav>/)[0]; assert.equal((nav.match(/<a /g)||[]).length,2);
 assert(nav.includes('About') && nav.includes('Inquiries'));
 assert(!/Swipe|Real things|extraordinary found|Santa Cruz Mountains|The coast|People and things|Close encounters|Land and sky/i.test(html));
-assert(about.includes('Josh Daynard photographs the character in living things, familiar places and beautiful machines. His work moves between intimate nature studies, expansive skies and unguarded human moments, following light and curiosity rather than a single category.'));
+assert(about.includes('Josh has a passion for astrophotography and macro photography')); assert(!about.includes('Photo by Scarlett')); assert(!about.includes('This picture of him was taken'));
 assert(html.indexOf('id="gallery-title"')<html.indexOf('id="hero"'));
 cp.execFileSync(process.execPath,['build.cjs'],{env:{...process.env,VERCEL_URL:'verified-preview.example'}});
 const built=fs.readFileSync('dist/index.html','utf8'); assert(built.includes('https://verified-preview.example/06.webp?v=gallery-wall-1')); assert(!built.includes('__SOCIAL_IMAGE_URL__'));
-assert(fs.readFileSync('dist/josh-portrait.jpg').equals(fs.readFileSync('josh-portrait.jpg')));
+assert(fs.readFileSync('dist/josh-portrait-outdoors.webp').equals(fs.readFileSync('josh-portrait-outdoors.webp')));
 console.log('PASS static: 27 photos, featured first, 54 original photo assets and both logo dimensions verified, exact bio, navigation, copy, metadata build, supplied portrait');
 
 assert(fs.existsSync('dist/about.html')); assert(fs.existsSync('dist/site.js'));
