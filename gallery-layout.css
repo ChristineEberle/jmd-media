@@ -22,3 +22,10 @@
   }
   #hero img{height:auto;max-height:none}
 }
+/* Desktop enlarged view: air above the photo without moving the controls. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  .viewer[open]{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+  .viewer[open] .viewer-stage{
+    max-height:calc(100dvh - 126px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  }
+}

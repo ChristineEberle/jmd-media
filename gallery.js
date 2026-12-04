@@ -41,11 +41,6 @@ function makePhoto(photo, featured = false) {
   number.className = 'number'; number.textContent = String(photos.indexOf(photo) + 1).padStart(2, '0');
   const title = document.createElement('span');
   title.className = 'title'; title.textContent = photo.title;
-  if (featured) {
-    const label = document.createElement('span');
-    label.className = 'feature-label'; label.textContent = 'Featured photograph';
-    caption.append(label);
-  }
   caption.append(number, title); figure.append(button, caption);
   return figure;
 }
