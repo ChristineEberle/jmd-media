@@ -1,6 +1,7 @@
 // Vercel Node function. Secrets and recipient stay in server-side environment variables.
 const windows = new Map();
-const ready = () => Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO && process.env.CONTACT_FROM);
+const provider = () => process.env.WEB3FORMS_ACCESS_KEY ? 'web3forms' : (process.env.RESEND_API_KEY && process.env.CONTACT_TO && process.env.CONTACT_FROM ? 'resend' : null);
+const ready = () => Boolean(provider());
 const reply = (res, status, body) => res.status(status).json(body);
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -30,6 +31,15 @@ module.exports = async function handler(req, res) {
   if (record.count >= 3) { res.setHeader('Retry-After','600'); return reply(res,429,{error:'Please wait a few minutes before sending another message.'}); }
   record.count += 1; windows.set(ip, record);
   try {
+    if (provider() === 'web3forms') {
+      const result = await fetch('https://api.web3forms.com/submit', {
+        method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:process.env.WEB3FORMS_ACCESS_KEY, from_name:'JMD Media', name,email,subject:`JMD Media: ${subject}`,message}),
+        signal:AbortSignal.timeout(10000)
+      });
+      if (!result.ok || (await result.json()).success !== true) return reply(res,502,{error:'Your message could not be sent. Please try again later or use Instagram.'});
+      return reply(res,200,{ok:true});
+    }
     const result = await fetch('https://api.resend.com/emails', {
       method:'POST',
       headers:{Authorization:`Bearer ${process.env.RESEND_API_KEY}`,'Content-Type':'application/json'},

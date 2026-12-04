@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const handler=require('../api/contact.js');
-const vars=['RESEND_API_KEY','CONTACT_TO','CONTACT_FROM'];
+const vars=['RESEND_API_KEY','CONTACT_TO','CONTACT_FROM','CONTACT_TRANSPORT','WEB3FORMS_ACCESS_KEY'];
 const saved=Object.fromEntries(vars.map(key=>[key,process.env[key]]));
 const originalFetch=global.fetch;
 function invoke(method='GET',body={},extra={}){
@@ -28,5 +28,17 @@ function invoke(method='GET',body={},extra={}){
  global.fetch=async()=>({ok:false});assert.equal((await invoke('POST',valid)).code,502);
  global.fetch=async()=>{throw new Error('mock network failure')};assert.equal((await invoke('POST',valid)).code,502);
  assert.equal((await invoke('POST',valid)).code,429);
+ for(const key of ['RESEND_API_KEY','CONTACT_TO','CONTACT_FROM'])delete process.env[key];
+ assert.equal((await invoke()).data.available,false);
+ process.env.WEB3FORMS_ACCESS_KEY='mock-web3forms-only';
+ assert.deepEqual((await invoke()).data,{available:true});
+ global.fetch=async(url,options)=>{
+  assert.equal(url,'https://api.web3forms.com/submit');
+  assert.deepEqual(JSON.parse(options.body),{access_key:'mock-web3forms-only',from_name:'JMD Media',name:'Visitor',email:'visitor@example.test',subject:'JMD Media: Gallery feedback',message:'Hello'});
+  return {ok:true,json:async()=>({success:true})};
+ };
+ assert.deepEqual((await invoke('POST',valid,{'x-forwarded-for':'192.0.2.9'})).data,{ok:true});
+ global.fetch=async()=>({ok:true,json:async()=>({success:false})});
+ assert.equal((await invoke('POST',valid,{'x-forwarded-for':'192.0.2.9'})).code,502);
  console.log('PASS contact endpoint: unavailable config, methods, origin/content validation, honeypot, server-only recipient, provider rejection, uncertain send, throttle. All provider requests mocked; no external email sent.');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{global.fetch=originalFetch;for(const key of vars){if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key]}});
