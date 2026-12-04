@@ -104,7 +104,7 @@
 }
 
 /* Pure Cat credit: a decorative whole-cat mark in the existing theme. */
-.site-footer>span:first-child{font-weight:600;color:var(--link)}
+.site-footer>span:first-child{font-size:13px;font-weight:600;color:var(--link)}
 .site-footer-credit{display:flex;align-items:center;justify-content:center;gap:6px;min-block-size:19px;font-style:italic;font-weight:350;color:var(--ink);color:light-dark(#000,#fff)}
 .pure-cat-mark{display:block;width:auto;height:17px;flex:none}
 .pure-cat-mark-light{display:none}
