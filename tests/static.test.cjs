@@ -41,3 +41,13 @@ assert(!/print|price|checkout|store/i.test(inquiries)); assert(fs.existsSync('di
 assert(!html.includes('collection-count')); assert(!fs.readFileSync('gallery.js','utf8').includes('${photos.length} photographs'));
 for(const file of ['index.html','about.html','inquiries.html']) {const content=fs.readFileSync(file,'utf8');assert(content.includes('src="logo-ink.png"'));assert(content.includes('src="logo-light.png"'));}
 assert.equal(html.match(/<h1 id="site-title">([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,''), 'Look Up!');
+
+// Look West: place and year on the four coast photographs only, shown in the enlarged view; one small link in About.
+const placed=g.photos.filter(p=>p.place||p.year);
+assert.equal(placed.map(p=>`${p.id}: ${p.place} · ${p.year}`).join(' | '),'06: Steamer Lane, Santa Cruz · 2025 | 03: Rio Del Mar, Aptos · 2018 | 04: Capitola · 2026 | 05: Aptos, looking to Capitola · 2017');
+assert(placed.every(p=>typeof p.place==='string'&&Number.isInteger(p.year)));
+assert(html.includes('<p id="viewer-place" hidden></p>'));
+assert(about.includes('<a class="west" href="https://look-out-six.vercel.app/" rel="noopener">2027 El Niño Guide</a>'));
+assert(!html.includes('class="west"')&&!inquiries.includes('class="west"'));
+const css=fs.readFileSync('styles.css','utf8');assert(css.includes('--west:#aa4f16')&&css.includes('--west:#d98f4e'));
+console.log('PASS Look West: four place lines, viewer line element, About link, orange tokens');

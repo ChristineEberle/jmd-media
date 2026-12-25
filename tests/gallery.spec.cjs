@@ -39,8 +39,15 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('#viewer-count').textContent(),'01 / 27');
   const descriptionBounds=await page.locator('#viewer-description').evaluate(el=>({bottom:el.getBoundingClientRect().bottom,height:innerHeight}));
   if(config.height>=800) assert(descriptionBounds.bottom<=descriptionBounds.height,'Featured short description fits without scrolling');
+  // Place line: visible on the featured coast photograph, absent on the next; the fixed controls must not move.
+  const controlsBox=()=>page.locator('.viewer-controls').evaluate(el=>{const b=el.getBoundingClientRect();return [b.left,b.top,b.width,b.height].map(Math.round).join(',')});
+  assert.equal(await page.locator('#viewer-place').textContent(),'Steamer Lane, Santa Cruz · 2025');
+  assert.equal(await page.locator('#viewer-place').isVisible(),true);
+  const controlsWithPlace=await controlsBox();
   await page.locator('#viewer-next').click();
   assert.equal(await page.locator('#viewer-count').textContent(),'02 / 27');
+  assert.equal(await page.locator('#viewer-place').isVisible(),false);
+  assert.equal(await controlsBox(),controlsWithPlace,'Viewer controls stay in place with and without the place line');
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.locator('#viewer-count').textContent(),'01 / 27');
   await page.locator('#viewer-close').focus(); await page.keyboard.press('Shift+Tab');

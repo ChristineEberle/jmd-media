@@ -18,7 +18,7 @@ class Element {
  querySelectorAll(){return ['viewer-close','viewer-prev','viewer-next'].map(id=>elements[id])}
 }
 const elements={};
-const ids=['hero','gallery-title','collection-count','plates','theme','viewer','viewer-image','image-error','viewer-title','viewer-count','viewer-description','description-toggle','viewer-note','note-toggle','viewer-prev','viewer-next','viewer-close','viewer-stage'];
+const ids=['hero','gallery-title','collection-count','plates','theme','viewer','viewer-image','image-error','viewer-title','viewer-count','viewer-description','viewer-place','description-toggle','viewer-note','note-toggle','viewer-prev','viewer-next','viewer-close','viewer-stage'];
 for(const id of ids)elements[id]=new Element(id);
 const document={documentElement:new Element('html'),body:new Element('body'),activeElement:new Element('origin'),getElementById:id=>elements[id],createElement:tag=>new Element()};
 const box={window:{},document,localStorage:{setItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),Image:class{},console};
@@ -43,4 +43,8 @@ elements['viewer-close'].focus();elements.viewer.dispatch('keydown',{key:'Tab',s
 elements.viewer.dispatch('keydown',{key:'Tab',shiftKey:false,preventDefault(){}});assert.equal(document.activeElement.id,'viewer-close');
 elements['viewer-close'].dispatch('click');assert.equal(elements.viewer.open,false);assert.equal(document.activeElement.id,'origin');
 run('openPhoto(26)');elements['viewer-next'].dispatch('click');assert.equal(elements['viewer-count'].textContent,'01 / 27');
-console.log('PASS viewer logic: render, feature, next/previous/wrap, rapid navigation, description updates, synthetic pointer swipe/cancel, keyboard focus trap, close focus restoration. This is not browser/device QA.');
+// Place and year: shown on the coast photographs that carry them, hidden and empty on every other photograph.
+assert.equal(elements['viewer-place'].textContent,'Steamer Lane, Santa Cruz · 2025');assert.equal(elements['viewer-place'].hidden,false);
+elements['viewer-next'].dispatch('click');assert.equal(elements['viewer-place'].textContent,'');assert.equal(elements['viewer-place'].hidden,true);
+run('showPhoto(3)');assert.equal(elements['viewer-place'].textContent,'Rio Del Mar, Aptos · 2018');assert.equal(elements['viewer-place'].hidden,false);
+console.log('PASS viewer logic: render, feature, next/previous/wrap, rapid navigation, description updates, synthetic pointer swipe/cancel, keyboard focus trap, close focus restoration, place line shown only where present. This is not browser/device QA.');

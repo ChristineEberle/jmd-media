@@ -1,5 +1,7 @@
 // Add future galleries here. Notes are optional, approved first-person words from Josh.
 // Alt text and descriptions are verified prior public captions, never PDF selection rationale.
+// Place and year are optional facts from Josh and Pure, for coast photographs tied to Look West.
+// They appear only in the enlarged view, as one small line under the caption. Leave them off otherwise.
 window.JMD_DATA = {
   "galleries": [
     {
@@ -14,7 +16,9 @@ window.JMD_DATA = {
           "title": "At the edge",
           "alt": "A surfer at a rocky ocean edge, watched by a crowd.",
           "note": null,
-          "description": "The same ocean. A different relationship to the edge."
+          "description": "The same ocean. A different relationship to the edge.",
+          "place": "Steamer Lane, Santa Cruz",
+          "year": 2025
         },
         {
           "id": "01",
@@ -41,7 +45,9 @@ window.JMD_DATA = {
           "title": "Between the lines",
           "alt": "Warm light and splashing water beneath repeating pier columns.",
           "note": null,
-          "description": "The sea reads it all"
+          "description": "The sea reads it all",
+          "place": "Rio Del Mar, Aptos",
+          "year": 2018
         },
         {
           "id": "04",
@@ -50,7 +56,9 @@ window.JMD_DATA = {
           "title": "As above",
           "alt": "Colorful waterfront buildings and clouds reflected in still water.",
           "note": null,
-          "description": "So below!"
+          "description": "So below!",
+          "place": "Capitola",
+          "year": 2026
         },
         {
           "id": "05",
@@ -59,7 +67,9 @@ window.JMD_DATA = {
           "title": "Through the Cement Ship",
           "alt": "Town lights coming on across the bay as the clouds catch fire.",
           "note": null,
-          "description": "Capitola leaves the lights on. I leave the shutter open."
+          "description": "Capitola leaves the lights on. I leave the shutter open.",
+          "place": "Aptos, looking to Capitola",
+          "year": 2017
         },
         {
           "id": "07",

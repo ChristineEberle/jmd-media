@@ -1,5 +1,7 @@
 # JMD.media Design Standards
 
+_Updated 2026-12-25T11:25-08:00 Pacific | Claude | For Pure and Josh | Look West: the “2027 El Niño Guide” link in About and the place-and-year line in the enlarged view_
+
 _Updated 2026-11-30T09:55-08:00 Pacific | Swami D | For Pure and Josh_
 
 JMD.media is a photography site built around looking closely. These standards preserve an image-led experience as new galleries are added. They separate the agreed direction from implementation recommendations and decisions still open. Updated 4 November 2026.
@@ -150,3 +152,26 @@ Christine and Josh approved the exact telescope-and-star mark shown in the Verce
 
 - `logo-ink.png` SHA-256: `f6bb76263847823c689cbf05d6d2d19e9ffbc4682555e99ed5a629cd656d3386`
 - `logo-light.png` SHA-256: `1f7439f39673010b6218444938903f5fc485a2e24d0ede7e119f121a77ceb728`
+
+
+## 25 December 2026: Look West link and place-and-year line
+
+_2026-12-25T11:25-08:00 Pacific | Claude | For Pure and Josh_
+
+Pure asked for both changes, and Josh agrees with the idea. Look West (https://look-out-six.vercel.app/) is an adjacent world to JMD.media with its own colour, an orange: `#aa4f16` on light backgrounds and `#d98f4e` on dark, held in the `--west` token in `styles.css`. JMD.media uses that orange in these two places only. Every other link stays blue.
+
+- **About:** one small, plain link reading **2027 El Niño Guide**, placed after the coast paragraph. It opens Look West in the same tab. It is not a menu destination, so the content menu remains About and Inquiries.
+- **Enlarged view:** a photograph tied to the coast and its weather can carry an optional `place` and `year` in `gallery-data.js`. The viewer shows them as one small orange line under the caption, for example “Rio Del Mar, Aptos · 2018”. The gallery wall does not change. A photograph without a place shows no line and reserves no space for one. Previous, next and close stay fixed, as before.
+
+Current lines, from Josh and Pure:
+
+| Photograph | Line |
+| --- | --- |
+| At the edge | Steamer Lane, Santa Cruz · 2025 |
+| Between the lines | Rio Del Mar, Aptos · 2018 |
+| As above | Capitola · 2026 |
+| Through the Cement Ship | Aptos, looking to Capitola · 2017 |
+
+Aptos is the umbrella name, and Rio Del Mar is the area within it. Place and year are facts, not notes: keep `note` for Josh’s own words, and add a place only when Josh or Pure supplies it.
+
+Published from the branch `claude/project-thread-62litc`, which continues from the 5 December analytics release (`a28c975`). Start the next release from the commit production is running, so these changes carry forward.

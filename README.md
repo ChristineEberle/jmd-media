@@ -1,5 +1,7 @@
 # JMD.media · LOOK UP!
 
+_Updated 2026-12-25T11:25-08:00 Pacific | Claude | For Pure and Josh | Look West: the “2027 El Niño Guide” link in About and the place-and-year line in the enlarged view_
+
 _Updated 2026-11-30T09:55-08:00 Pacific | Swami D | For Pure and Josh_
 
 A static, photo-first site. All 27 original full-size photographs, thumbnails, and logo assets remain unchanged.
@@ -54,3 +56,9 @@ The image maximum remains `100dvh - 106px - safe-area insets`, unchanged from th
 Footer uses `© 2026 Josh Daynard` for the site/gallery, following the requested standard notice. This is not a claim that every individual image was first published in 2026, nor an ownership transfer.
 
 The image and caption are vertically centered together when they fit, with auto margins collapsing to zero for long content so it remains scrollable. Controls retain 44px hit targets but no surrounding boxes. Pointer opening focuses the dialog to avoid a spurious close-button focus ring; keyboard opening still focuses Close with a visible keyboard indicator.
+
+## Look West link and place line
+
+About carries one small orange link, **2027 El Niño Guide**, to Look West. In `gallery-data.js`, `place` and `year` are optional facts from Josh and Pure for coast photographs. The enlarged view shows them as one small orange line under the caption and omits the line when they are absent. `note` stays reserved for Josh’s own words. The decision and the current lines are in `DESIGN.md`.
+
+This change was published from the branch `claude/project-thread-62litc`, which continues from `release/jmd-vercel-web-analytics`. Start the next release from the commit production is running.

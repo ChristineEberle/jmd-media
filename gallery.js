@@ -60,6 +60,10 @@ function showPhoto(index) {
   $('viewer-title').textContent = photo.title;
   $('viewer-count').textContent = count(current);
   $('viewer-description').textContent = photo.description || '';
+  // Optional place and year: one small line, shown only on photographs that carry them.
+  const place = [photo.place, photo.year].filter(Boolean).join(' · ');
+  $('viewer-place').textContent = place;
+  $('viewer-place').hidden = !place;
   $('viewer-note').textContent = photo.note || '';
   $('viewer-note').hidden = !photo.note;
   viewer.scrollTop = 0;
